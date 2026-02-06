@@ -1,59 +1,58 @@
-# Test Task #6 — Simple REST API (Django + DRF + PostgreSQL)
+# Тестовое задание №6 — Простой REST API (Django + DRF + PostgreSQL)
 
-## Stack
+## Стек технологий
 - Python 3.12
 - Django
 - Django REST Framework
 - PostgreSQL
 
-## Implemented functionality
+## Реализованная функциональность
 
-Entity: **Task**
-- `id` (auto)
-- `title` (required)
+Сущность: **Task**
+- `id` (авто)
+- `title` (обязательное)
 - `status` (`active` / `done`)
-- `created_at` (auto)
+- `created_at` (авто)
 
-API endpoints:
-- `POST /api/tasks/` — create task
-- `GET /api/tasks/` — list all tasks
-- `GET /api/tasks/<id>/` — get task by id
-- `PATCH /api/tasks/<id>/` — update task (extra)
-- `DELETE /api/tasks/<id>/` — delete task (extra)
+API-эндпоинты:
+- `POST /api/tasks/` — создать задачу
+- `GET /api/tasks/` — получить список задач
+- `GET /api/tasks/<id>/` — получить задачу по id
+- `PATCH /api/tasks/<id>/` — обновить задачу (дополнительно)
+- `DELETE /api/tasks/<id>/` — удалить задачу (дополнительно)
 
-Validation:
-- `title` must not be empty
-- `status` must be one of: `active`, `done`
+Валидация:
+- `title` не должен быть пустым
+- `status` должен быть одним из: `active`, `done`
 
 ---
 
-## Database schema (logical)
+## Схема базы данных (логическая)
 
-| Column      | Type                     | Constraints                         |
+| Колонка     | Тип                      | Ограничения                         |
 |------------|--------------------------|-------------------------------------|
 | id         | BIGINT                   | PRIMARY KEY, AUTO INCREMENT         |
 | title      | VARCHAR(255)             | NOT NULL                            |
 | status     | VARCHAR(10)              | NOT NULL (`active` / `done`)        |
-| created_at | TIMESTAMP WITH TIME ZONE | NOT NULL, set automatically         |
-
+| created_at | TIMESTAMP WITH TIME ZONE | NOT NULL, задаётся автоматически    |
 
 ---
 
-## Setup & Run
+## Установка и запуск
 
-### 1) Create virtual environment
+### 1) Создать виртуальное окружение
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 2) Install dependencies
+### 2) Установить зависимости
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3) Configure `.env`
-Create `.env` in project root:
+### 3) Настроить `.env`
+Создай файл `.env` в корне проекта:
 
 ```env
 SECRET_KEY=django-insecure-change-me
@@ -67,65 +66,65 @@ DB_HOST=127.0.0.1
 DB_PORT=5432
 ```
 
-### 4) Apply migrations
+### 4) Применить миграции
 ```bash
 python manage.py migrate
 ```
 
-### 5) Run server
+### 5) Запустить сервер
 ```bash
 python manage.py runserver
 ```
 
-API base URL:  
+Базовый URL API:  
 `http://127.0.0.1:8000/api/tasks/`
 
 ---
 
-## Example requests
+## Примеры запросов
 
-### Create
+### Создание
 ```bash
 curl -X POST http://127.0.0.1:8000/api/tasks/ \
   -H "Content-Type: application/json" \
   -d '{"title":"First task","status":"active"}'
 ```
 
-### Get list
+### Получить список
 ```bash
 curl http://127.0.0.1:8000/api/tasks/
 ```
 
-### Get by id
+### Получить по id
 ```bash
 curl http://127.0.0.1:8000/api/tasks/1/
 ```
 
-### Update
+### Обновление
 ```bash
 curl -X PATCH http://127.0.0.1:8000/api/tasks/1/ \
   -H "Content-Type: application/json" \
   -d '{"status":"done"}'
 ```
 
-### Delete
+### Удаление
 ```bash
 curl -X DELETE http://127.0.0.1:8000/api/tasks/1/
 ```
 
 ---
 
-## Tests
+## Тесты
 
-Run:
+Запуск:
 ```bash
 python manage.py test
 ```
 
-Implemented API tests:
-- create task
-- create task validation (empty title)
-- get task list
-- get task by id
-- patch status
-- delete task
+Реализованные API-тесты:
+- создание задачи
+- валидация при создании (пустой title)
+- получение списка задач
+- получение задачи по id
+- обновление статуса
+- удаление задачи
