@@ -1,130 +1,43 @@
-# Тестовое задание №6 — Простой REST API (Django + DRF + PostgreSQL)
+# Tasks REST API
 
-## Стек технологий
-- Python 3.12
-- Django
-- Django REST Framework
-- PostgreSQL
+<p align="center">
+  Небольшой REST API для создания и управления задачами.
+</p>
 
-## Реализованная функциональность
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="Django" src="https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white">
+  <img alt="DRF" src="https://img.shields.io/badge/API-Django%20REST%20Framework-A30000">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white">
+</p>
 
-Сущность: **Task**
-- `id` (авто)
-- `title` (обязательное)
-- `status` (`active` / `done`)
-- `created_at` (авто)
+API работает с задачами: заголовок, статус **active/done** и время создания. Для заголовка и статуса предусмотрена валидация.
 
-API-эндпоинты:
-- `POST /api/tasks/` — создать задачу
-- `GET /api/tasks/` — получить список задач
-- `GET /api/tasks/<id>/` — получить задачу по id
-- `PATCH /api/tasks/<id>/` — обновить задачу (дополнительно)
-- `DELETE /api/tasks/<id>/` — удалить задачу (дополнительно)
+## Маршруты
 
-Валидация:
-- `title` не должен быть пустым
-- `status` должен быть одним из: `active`, `done`
+| Метод | Путь | Действие |
+|---|---|---|
+| POST | **/api/tasks/** | Создать задачу |
+| GET | **/api/tasks/** | Получить список |
+| GET | **/api/tasks/{id}/** | Получить задачу |
+| PATCH | **/api/tasks/{id}/** | Изменить задачу |
+| DELETE | **/api/tasks/{id}/** | Удалить задачу |
 
----
+## Локальный запуск
 
-## Схема базы данных (логическая)
+Нужны Python 3.12, PostgreSQL и зависимости из **requirements.txt**.
 
-| Колонка     | Тип                      | Ограничения                         |
-|------------|--------------------------|-------------------------------------|
-| id         | BIGINT                   | PRIMARY KEY, AUTO INCREMENT         |
-| title      | VARCHAR(255)             | NOT NULL                            |
-| status     | VARCHAR(10)              | NOT NULL (`active` / `done`)        |
-| created_at | TIMESTAMP WITH TIME ZONE | NOT NULL, задаётся автоматически    |
-
----
-
-## Установка и запуск
-
-### 1) Создать виртуальное окружение
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 2) Установить зависимости
-```bash
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-```
+~~~
 
-### 3) Настроить `.env`
-Создай файл `.env` в корне проекта:
+Создайте локальный **.env** с параметрами подключения к PostgreSQL и Django, затем выполните миграции и запустите сервер:
 
-```env
-SECRET_KEY=django-insecure-change-me
-DEBUG=True
-ALLOWED_HOSTS=127.0.0.1,localhost
-
-DB_NAME=test_task_db
-DB_USER=test_task_user
-DB_PASSWORD=test_task_pass_123
-DB_HOST=127.0.0.1
-DB_PORT=5432
-```
-
-### 4) Применить миграции
-```bash
+~~~bash
 python manage.py migrate
-```
-
-### 5) Запустить сервер
-```bash
 python manage.py runserver
-```
+~~~
 
-Базовый URL API:  
-`http://127.0.0.1:8000/api/tasks/`
-
----
-
-## Примеры запросов
-
-### Создание
-```bash
-curl -X POST http://127.0.0.1:8000/api/tasks/ \
-  -H "Content-Type: application/json" \
-  -d '{"title":"First task","status":"active"}'
-```
-
-### Получить список
-```bash
-curl http://127.0.0.1:8000/api/tasks/
-```
-
-### Получить по id
-```bash
-curl http://127.0.0.1:8000/api/tasks/1/
-```
-
-### Обновление
-```bash
-curl -X PATCH http://127.0.0.1:8000/api/tasks/1/ \
-  -H "Content-Type: application/json" \
-  -d '{"status":"done"}'
-```
-
-### Удаление
-```bash
-curl -X DELETE http://127.0.0.1:8000/api/tasks/1/
-```
-
----
-
-## Тесты
-
-Запуск:
-```bash
-python manage.py test
-```
-
-Реализованные API-тесты:
-- создание задачи
-- валидация при создании (пустой title)
-- получение списка задач
-- получение задачи по id
-- обновление статуса
-- удаление задачи
+Базовый адрес API: **http://127.0.0.1:8000/api/tasks/**. Подробная схема, примеры запросов и таблица данных описаны в исходниках проекта.
